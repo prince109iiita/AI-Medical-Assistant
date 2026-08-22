@@ -1,0 +1,108 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  position: relative;
+}
+
+.rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 56px;
+  height: 56px;
+  margin-top: -28px;
+  margin-left: -28px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-danger);
+  transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+}
+
+.recordBtn {
+  position: relative;
+  z-index: 1;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-normal) var(--ease-out);
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.recordBtn:hover:not(:disabled) {
+  background: var(--surface-glass-hover);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: scale(1.05);
+}
+
+.recordBtn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.recordBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.recording {
+  background: linear-gradient(135deg, var(--accent-danger), hsl(15, 80%, 50%));
+  border-color: var(--accent-danger);
+  color: white;
+  animation: pulseScale 1.5s ease-in-out infinite;
+}
+
+.recording:hover:not(:disabled) {
+  background: linear-gradient(135deg, hsl(0, 90%, 55%), hsl(15, 85%, 45%));
+  border-color: var(--accent-danger);
+  color: white;
+}
+
+.transcriptPreview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface-glass);
+  border-radius: var(--radius-full);
+  max-width: 300px;
+  animation: fadeIn var(--duration-normal) var(--ease-out);
+}
+
+.transcriptDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-danger);
+  animation: pulse 1s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.transcriptText {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusLabel {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: 500;
+}
